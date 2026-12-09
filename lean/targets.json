@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-112404-82B4-CazenaveLaplacianRankBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite, connected, simple undirected graph $G$ with at least two vertices, prove that $\\mu_2+\\operatorname{rank}_{\\mathbb R}(A)\\le 2m$.",
+          "title": "Cazenave’s Conjecture 5 on the Laplacian–rank bound",
+          "value": "The bound links the ordinary Laplacian spectrum to the real rank of the adjacency matrix. On trees, where adjacency rank equals twice the maximum matching size $\\nu$, the bound becomes $2\\nu+\\mu_2\\le 2|V(G)|-2$."
+        },
+        "zh": {
+          "statement": "证明对每个至少有两个顶点的有限连通无向简单图 $G$，都有 $\\mu_2+\\operatorname{rank}_{\\mathbb R}(A)\\le 2m$。",
+          "title": "卡泽纳夫猜想 5（拉普拉斯特征值与邻接矩阵秩之和的上界）",
+          "value": "该上界联系了普通拉普拉斯谱与邻接矩阵在实数域上的秩。对树，邻接矩阵的秩等于最大匹配大小 $\\nu$ 的两倍，因此原式化为 $2\\nu+\\mu_2\\le 2|V(G)|-2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tristan Cazenave"
+        ],
+        "locator": "§7, Conjecture 5 (#239534), p. 11. Graph and matrix conventions in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Cazenave stated the general inequality as Conjecture 5 and gave K₂, K₃ and P₄ as examples of equality. The cited TrureTuring declaration proves the full inequality in Lean for all finite connected simple graphs of order at least two.",
+        "revision": "618c5b461cd73dfe0ced805c8d40251df84180e9",
+        "sha256": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467"
+      },
+      "state": "preparing",
+      "target_digest": "2cad845e62c9446d0a62a5e96c508e001bc937f91539884eef231118900a30d7"
+    }
+  }
 }
