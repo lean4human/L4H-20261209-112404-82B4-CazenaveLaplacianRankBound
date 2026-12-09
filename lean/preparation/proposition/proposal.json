@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite, connected, simple undirected graph $G$ with at least two vertices",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List the real eigenvalues of the ordinary Laplacian $L=D-A$ in nonincreasing order, counted with multiplicity, so $\\mu_2$ is the second entry.",
+      "id": "ordinary-laplacian-spectrum",
+      "lean_fragment": "(G.isHermitian_lapMatrix ℝ).eigenvalues₀\n    (Fin.cast (Fintype.card_fin (n + 2)).symm (1 : Fin (n + 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{rank}_{\\mathbb R}(A)",
+      "id": "real-adjacency-rank",
+      "lean_fragment": "((G.adjMatrix ℝ).rank : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m=|E(G)|$, counting each unordered edge once.",
+      "id": "unordered-edge-count",
+      "lean_fragment": "2 * (G.edgeFinset.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mu_2+\\operatorname{rank}_{\\mathbb R}(A)\\le 2m$",
+      "id": "inequality-direction",
+      "lean_fragment": "CazenaveConjecture5.secondLaplacianEigenvalue G + ((G.adjMatrix ℝ).rank : ℝ) ≤\n        2 * (G.edgeFinset.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-618c5b461cd73dfe0ced805c8d40251df84180e9",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full upper bound on the sum of the second largest ordinary Laplacian eigenvalue and real adjacency rank, for arbitrary finite simple connected graphs of order at least two.",
+      "credit": "Tristan Cazenave states Conjecture 5 in arXiv:2611.03879v1. The abstract and reference [1] credit Elie Duhamel and Tristan Cazenave with the automatically generated corpus containing entry #239534. A later Lean proof is credited to TrureTuring.",
+      "motivation": "The conjecture links adjacency rank with the ordinary Laplacian spectrum and graph sparsity. The paper exhibits equality on the edge, triangle and four-vertex path.",
+      "statement": "For every finite, connected, simple undirected graph $G$ with at least two vertices, prove that $\\mu_2+\\operatorname{rank}_{\\mathbb R}(A)\\le 2m$.",
+      "title": "Cazenave’s Conjecture 5 on the Laplacian–rank bound"
+    },
+    "zh": {
+      "contribution": "目标形式化整个猜想。对每个至少有两个顶点的有限连通无向简单图，普通拉普拉斯矩阵的第二大特征值与实邻接矩阵的秩之和至多为边数的两倍。",
+      "credit": "特里斯坦·卡泽纳夫在 arXiv:2611.03879v1 陈述猜想 5。摘要和参考文献 [1] 将含条目 #239534 的自动生成猜想语料库归于埃利·迪阿梅尔和特里斯坦·卡泽纳夫。后续 Lean 证明归于 TrureTuring。",
+      "motivation": "猜想将普通拉普拉斯谱、实邻接矩阵的秩与边数联系起来。论文列出二顶点完全图、三角形和四顶点路径上的取等例。",
+      "statement": "证明对每个至少有两个顶点的有限连通无向简单图 $G$，都有 $\\mu_2+\\operatorname{rank}_{\\mathbb R}(A)\\le 2m$。",
+      "title": "卡泽纳夫猜想 5（拉普拉斯特征值与邻接矩阵秩之和的上界）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112404-82B4-CazenaveLaplacianRankBound",
+  "review_scope": {
+    "boundary_cases": "The case n = 0 has order two. Its only connected simple graph up to relabelling is K₂, with μ₂ = 0, rank two, and one unordered edge.",
+    "correspondence": {
+      "conclusion": "The real sum of the specified eigenvalue and adjacency rank is at most twice the edge count.",
+      "correspondence": "Taking N = n + 2 and labelling the vertices by Fin N preserves adjacency rank and the Laplacian eigenvalues by simultaneous permutation of rows and columns. The same relabelling preserves connectedness and gives a bijection of unordered edges.",
+      "definitions": "The ordinary Laplacian is the real matrix D − A. μ₂ is its second eigenvalue in nonincreasing order with multiplicity. The real adjacency rank is rk(A), and m is the number of unordered edges.",
+      "hypotheses": "The graph is finite, simple, undirected and connected with at least two vertices. Decidable adjacency is instance data available for every such graph.",
+      "reviewer": "site-review-e7ptxUvnJ1oPMR0JuCijRmx2wC_olQZDYwX5986F5CY",
+      "scope": "The finite graphs in §1 supply the full domain of Conjecture 5. The equalities and the tree reformulation in its following paragraph are illustrations of the conjecture.",
+      "source_statement": "Cazenave, arXiv:2611.03879v1, §7 p. 11, Conjecture 5 (#239534) asserts μ₂ + rk(A) ≤ 2m under the graph and matrix conventions of §1 p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its graph and matrix definitions supply the spectrum, real adjacency rank and edge count, and the proposition quantifies only over the source graph data.",
+    "domains": "The universally quantified carrier Fin (n + 2) covers every finite allowed graph order. The matrices and the comparison use real scalars.",
+    "nonvacuity": "Complete graphs are connected at every allowed order. The examples K₂, K₃ and P₄ give equalities under the same conventions.",
+    "preparer": "site-publication-618c5b461cd73dfe0ced805c8d40251df84180e9",
+    "reviewer": "site-review-e7ptxUvnJ1oPMR0JuCijRmx2wC_olQZDYwX5986F5CY",
+    "source_sha256": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467",
+    "target_digest": "2cad845e62c9446d0a62a5e96c508e001bc937f91539884eef231118900a30d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tristan Cazenave"
+    ],
+    "locator": "§7, Conjecture 5 (#239534), p. 11. Graph and matrix conventions in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Cazenave stated the general inequality as Conjecture 5 and gave K₂, K₃ and P₄ as examples of equality. The cited TrureTuring declaration proves the full inequality in Lean for all finite connected simple graphs of order at least two.",
+    "revision": "618c5b461cd73dfe0ced805c8d40251df84180e9",
+    "sha256": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467"
+  },
+  "source_digest": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467",
+  "sources": {
+    "README.md": {
+      "sha256": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The ordinary Laplacian eigenvalues are ordered by decreasing value,\ncounted with multiplicity. Index `1` is the second entry in this order. -/\nnoncomputable def CazenaveConjecture5.secondLaplacianEigenvalue {n : ℕ}\n    (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj] : ℝ :=\n  (G.isHermitian_lapMatrix ℝ).eigenvalues₀\n    (Fin.cast (Fintype.card_fin (n + 2)).symm (1 : Fin (n + 2)))\n\n/-- Cazenave, arXiv:2611.03879v1, §7, Conjecture 5 (corpus entry 239534). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →\n      CazenaveConjecture5.secondLaplacianEigenvalue G + ((G.adjMatrix ℝ).rank : ℝ) ≤\n        2 * (G.edgeFinset.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "2cad845e62c9446d0a62a5e96c508e001bc937f91539884eef231118900a30d7"
+  },
+  "target_id": "proposition"
+}
