@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The choice n = 0 includes order two, while the source convention n ≥ 2 excludes orders zero and one.",
+      "clause": "graph-domain",
+      "conclusion": "The resulting inequality is required at each permitted order and for every graph that satisfies connectivity.",
+      "definitions": "SimpleGraph requires a symmetric, irreflexive adjacency relation. Fin (n + 2) labels each vertex once.",
+      "dependencies": "A bijection to Fin (n + 2) preserves connectedness, permutes the matrix rows and columns together and induces a bijection on unordered edges.",
+      "hypotheses": "G.Connected expresses the connectivity condition of §1. Decidable adjacency is available classically for every graph in the source domain.",
+      "nonvacuity": "For each order N ≥ 2 the complete graph is a connected instance. Paths and other connected noncomplete graphs are covered as well.",
+      "quantifiers": "The natural number n ranges over all orders N = n + 2, followed by every simple graph on that carrier.",
+      "scope_and_credit": "This is the graph domain stated by Tristan Cazenave in §1, p. 1, which governs Conjecture 5 in §7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the second entry is the smaller eigenvalue, zero on K₂. At larger orders ties occupy their full multiplicity.",
+      "clause": "ordinary-laplacian-spectrum",
+      "conclusion": "The scalar used in the sum is the second entry in decreasing algebraic order, including any repeated value at that position.",
+      "definitions": "G.lapMatrix ℝ is the real degree matrix minus adjacency. The Hermitian eigenvalue list is antitone and includes multiplicities.",
+      "dependencies": "Mathlib supplies isHermitian_lapMatrix and eigenvalues₀. Fin.cast changes the index type by a cardinality equality and preserves its value.",
+      "hypotheses": "Simple undirected adjacency makes the ordinary Laplacian real symmetric. The carrier has at least two elements, so zero-based index one is valid.",
+      "nonvacuity": "The connected graph K₂ has Laplacian eigenvalues 2 and 0, so the indexed value is defined at the first admissible order.",
+      "quantifiers": "The spectral quantity is computed for the arbitrary graph G already bound by the proposition.",
+      "scope_and_credit": "The matrix and decreasing order are specified by Cazenave in §1, p. 1. The conjecture uses the symbol μ₂ in §7, p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula applies to singular and full-rank adjacency matrices, including the rank-two adjacency of K₂.",
+      "clause": "real-adjacency-rank",
+      "conclusion": "Lean coerces the natural-valued rank to the real scalar used in the sum with μ₂.",
+      "definitions": "The real adjacency matrix has entry one on adjacent pairs and zero elsewhere. Matrix.rank gives its linear-algebraic rank.",
+      "dependencies": "The expression uses Mathlib SimpleGraph.adjMatrix, Matrix.rank over ℝ, and the natural-to-real coercion.",
+      "hypotheses": "The construction uses the finite graph and its decidable adjacency. All ranks of graphs satisfying the source hypotheses are covered.",
+      "nonvacuity": "K₂ contributes rank two, while the three-vertex path has singular adjacency, illustrating that both rank cases occur in the domain.",
+      "quantifiers": "The expression evaluates adjacency rank on the same universally quantified graph G as the other two invariants.",
+      "scope_and_credit": "Section 1 defines rk(A). The matching-number description after Conjecture 5 expresses the same rank only when the graph is a tree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least admitted order the single edge contributes one to m and two to the right-hand side.",
+      "clause": "unordered-edge-count",
+      "conclusion": "Twice the real coercion of the unordered edge count forms the right-hand side, as in the conjecture.",
+      "definitions": "G.edgeFinset is the finite set of unordered adjacent vertex pairs represented in Sym2. Its cardinality is m.",
+      "dependencies": "Mathlib SimpleGraph.edgeFinset gives the edge set as a finset, and Finset.card gives its size before coercion.",
+      "hypotheses": "Simplicity rules out loops and the finite vertex set supplies a finite edge set. Connectedness remains the hypothesis on G.",
+      "nonvacuity": "For example K₂ has one unordered edge, and K₃ has three, so the same counting convention applies at different orders.",
+      "quantifiers": "The edge count is taken for each G after that graph and its adjacency relation are fixed by the universal quantifiers.",
+      "scope_and_credit": "The symbol m counts graph edges in Cazenave §1, p. 1, and occurs as 2m in the §7 Conjecture 5 formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. The paper cites K₂, K₃ and P₄, with K₂ occupying the minimum graph order.",
+      "clause": "inequality-direction",
+      "conclusion": "The relation is non-strict ≤, directed from the sum of the two invariants to twice the number of edges.",
+      "definitions": "The sum contains the ordinary Laplacian second eigenvalue and the real adjacency rank. Its upper bound is twice the unordered edge count.",
+      "dependencies": "The proposition uses the local eigenvalue definition and Mathlib for rank, edge count and comparison of real numbers.",
+      "hypotheses": "The preceding G.Connected implication supplies the source hypothesis on graphs of order at least two.",
+      "nonvacuity": "On K₂ the sum is 0 + 2 and the bound is 2, exhibiting an admissible graph and the inclusive endpoint.",
+      "quantifiers": "After universally quantifying the order and graph, Lean requires this real inequality for each connected graph.",
+      "scope_and_credit": "Cazenave presents the general conjecture as #239534 in §7 of v1. The cited TrureTuring formal proof is a separate contribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "367ef3397fa61b34f78c7543c9be453088e110e97877d624897b5fa5f5afe911",
+  "repository": "lean4human/L4H-20261209-112404-82B4-CazenaveLaplacianRankBound",
+  "reviewer_operation": "site-review-e7ptxUvnJ1oPMR0JuCijRmx2wC_olQZDYwX5986F5CY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The §§1 and 7 readings of the archived v1 account for the entire frozen proposition. The five clauses cover the universal connected-graph domain, the second ordinary Laplacian eigenvalue with multiplicity, the real adjacency rank, the unordered edge count and the non-strict comparison in the stated direction. Order two is included. The equalities on K₂, K₃ and P₄ and the matching-number formula for trees illuminate the conjecture in its surrounding text. Cazenave presents the conjecture in this version, and the corpus is credited to Duhamel and Cazenave in the abstract and reference [1].",
+  "source_digest": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467",
+  "target_id": "proposition"
+}
