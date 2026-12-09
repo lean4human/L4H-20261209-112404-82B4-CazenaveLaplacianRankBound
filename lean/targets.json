@@ -24,6 +24,30 @@
           "value": "该上界联系了普通拉普拉斯谱与邻接矩阵在实数域上的秩。对树，邻接矩阵的秩等于最大匹配大小 $\\nu$ 的两倍，因此原式化为 $2\\nu+\\mu_2\\le 2|V(G)|-2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The case n = 0 has order two. Its only connected simple graph up to relabelling is K₂, with μ₂ = 0, rank two, and one unordered edge.",
+        "correspondence": {
+          "conclusion": "The real sum of the specified eigenvalue and adjacency rank is at most twice the edge count.",
+          "correspondence": "Taking N = n + 2 and labelling the vertices by Fin N preserves adjacency rank and the Laplacian eigenvalues by simultaneous permutation of rows and columns. The same relabelling preserves connectedness and gives a bijection of unordered edges.",
+          "definitions": "The ordinary Laplacian is the real matrix D − A. μ₂ is its second eigenvalue in nonincreasing order with multiplicity. The real adjacency rank is rk(A), and m is the number of unordered edges.",
+          "hypotheses": "The graph is finite, simple, undirected and connected with at least two vertices. Decidable adjacency is instance data available for every such graph.",
+          "reviewer": "site-review-e7ptxUvnJ1oPMR0JuCijRmx2wC_olQZDYwX5986F5CY",
+          "scope": "The finite graphs in §1 supply the full domain of Conjecture 5. The equalities and the tree reformulation in its following paragraph are illustrations of the conjecture.",
+          "source_statement": "Cazenave, arXiv:2611.03879v1, §7 p. 11, Conjecture 5 (#239534) asserts μ₂ + rk(A) ≤ 2m under the graph and matrix conventions of §1 p. 1."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its graph and matrix definitions supply the spectrum, real adjacency rank and edge count, and the proposition quantifies only over the source graph data.",
+        "domains": "The universally quantified carrier Fin (n + 2) covers every finite allowed graph order. The matrices and the comparison use real scalars.",
+        "evidence": {
+          "audit_sha256": "77ab18a26be345a899c1ca494322c6b5aeb1e70b8ea1f7a04d63b8d0632d581a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "367ef3397fa61b34f78c7543c9be453088e110e97877d624897b5fa5f5afe911"
+        },
+        "nonvacuity": "Complete graphs are connected at every allowed order. The examples K₂, K₃ and P₄ give equalities under the same conventions.",
+        "preparer": "site-publication-618c5b461cd73dfe0ced805c8d40251df84180e9",
+        "reviewer": "site-review-e7ptxUvnJ1oPMR0JuCijRmx2wC_olQZDYwX5986F5CY",
+        "source_sha256": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467",
+        "target_digest": "2cad845e62c9446d0a62a5e96c508e001bc937f91539884eef231118900a30d7"
+      },
       "source": {
         "authors": [
           "Tristan Cazenave"
@@ -34,7 +58,7 @@
         "revision": "618c5b461cd73dfe0ced805c8d40251df84180e9",
         "sha256": "045b1cb48acf6c046217cc6686cd5045f7b4d7f1c16b72cb631709076123e467"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cad845e62c9446d0a62a5e96c508e001bc937f91539884eef231118900a30d7"
     }
   }
